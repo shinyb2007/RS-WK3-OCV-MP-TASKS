@@ -12,16 +12,16 @@ while True:
     if not success:
         break
 
-    # ---------------------------------
+
     # Fix Mirror Effect
-    # ---------------------------------
+
     frame = cv2.flip(frame, 1)
 
     h, w, _ = frame.shape
 
-    # ---------------------------------
+
     # Half Size Grayscale
-    # ---------------------------------
+
     half = cv2.resize(frame, (w // 2, h // 2))
 
     gray_half = cv2.cvtColor(
@@ -34,25 +34,25 @@ while True:
         gray_half
     )
 
-    # ---------------------------------
+
     # Top Left : Original
-    # ---------------------------------
+
     original = cv2.resize(
         frame,
         (w // 2, h // 2)
     )
 
-    # ---------------------------------
+
     # Top Right : Vertical Flip
-    # ---------------------------------
+
     flipped = cv2.flip(
         original,
         0
     )
 
-    # ---------------------------------
+
     # Bottom Left : HSV
-    # ---------------------------------
+
     hsv = cv2.cvtColor(
         original,
         cv2.COLOR_BGR2HSV
@@ -63,9 +63,9 @@ while True:
         cv2.COLOR_HSV2BGR
     )
 
-    # ---------------------------------
+
     # Bottom Right : Red Channel Only
-    # ---------------------------------
+
     b, g, r = cv2.split(original)
 
     zeros = np.zeros_like(r)
@@ -74,9 +74,9 @@ while True:
         [zeros, zeros, r]
     )
 
-    # ---------------------------------
+
     # Create 4 Panel Window
-    # ---------------------------------
+
     top_row = np.hstack(
         [original, flipped]
     )
@@ -94,18 +94,17 @@ while True:
         final_display
     )
 
-    # ---------------------------------
+
     # Channel Split
-    # ---------------------------------
     cv2.imshow("Blue Channel", b)
 
     cv2.imshow("Green Channel", g)
 
     cv2.imshow("Red Channel", r)
 
-    # ---------------------------------
+
     # Remove Green Channel
-    # ---------------------------------
+
     merged_without_green = cv2.merge(
         [b, zeros, r]
     )
