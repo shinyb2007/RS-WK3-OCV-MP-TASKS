@@ -1,4 +1,4 @@
-# RS WK-3 Computer Vision Assignments
+# RS WK-3 Assignments
 
 ## Topics Covered
 
